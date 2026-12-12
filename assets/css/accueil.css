@@ -19,12 +19,14 @@
   --ombre:0 6px 18px rgba(75,46,42,.07);
   --ombre-forte:0 8px 22px rgba(75,46,42,.12);
   --rayon:18px;
+  /* Une seule échelle d'espacements : 8, 16, 24, 32, 48, 72 */
+  --e1:8px; --e2:16px; --e3:24px; --e4:32px; --e5:48px; --e6:72px;
   --rayon-controle:14px;
 }
 
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto;scroll-padding-top:80px}
 body{background:var(--creme);color:var(--brun);font:400 16px/1.6 "Poppins",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -41,10 +43,10 @@ h3{font-size:1.22rem}
 .objectif-nom{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600}
 .secondaire{color:var(--taupe-creme)}
 
-.conteneur{max-width:1080px;margin:0 auto;padding:0 24px}
-.section{padding:72px 0}
+.conteneur{max-width:1080px;margin:0 auto;padding:0 var(--e3)}
+.section{padding:var(--e6) 0}
 .centre{text-align:center}
-.intro{max-width:44ch;margin:14px auto 0;font-size:1.05rem}
+.intro{max-width:44ch;margin:var(--e2) auto 0;font-size:1.05rem}
 
 /* Boutons. Texte 19 px gras : « grand texte » au sens WCAG, AA sur terracotta. */
 .bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;background:var(--terracotta);color:#fff;text-decoration:none;
@@ -53,15 +55,18 @@ h3{font-size:1.22rem}
 .bouton:hover{box-shadow:0 10px 26px rgba(75,46,42,.18)}
 .bouton:active{opacity:.88;box-shadow:var(--ombre)}
 .bouton svg{width:22px;height:22px;flex:none}
-.bouton--entete{min-height:44px;font-size:19px;padding:10px 18px;box-shadow:none}
+.bouton--entete{min-height:44px;font-size:19px;padding:10px 18px;box-shadow:none;position:relative;
+  transition:opacity .25s ease,transform .25s ease,visibility .25s,box-shadow .2s ease}
 .bouton--entete:hover{box-shadow:var(--ombre-forte)}
+/* Zone à toucher d'au moins 44 px même quand le bouton est plus petit */
+.bouton--entete::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 
 /* En-tête */
 .entete{position:sticky;top:0;z-index:10;background:rgba(248,241,237,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .entete .conteneur{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.45rem;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.45rem;text-decoration:none}
 .logo img{width:36px;height:36px;flex:none}
-.logo--pied{font-size:1.2rem;color:var(--brun);margin-bottom:10px}
+.logo--pied{font-size:1.2rem;color:var(--brun);margin-bottom:var(--e1)}
 .logo--pied img{width:30px;height:30px}
 
 /* Cadre d'iPhone et emplacements de capture */
@@ -70,24 +75,24 @@ h3{font-size:1.22rem}
 .iphone__ecran img{width:100%;height:100%;object-fit:cover}
 
 /* 1. Haut de page */
-.hero{padding:28px 0 64px;overflow-x:clip}
-.hero .conteneur{display:grid;gap:44px}
-.hero__sous-titre{font-size:1.08rem;margin:16px 0 28px;max-width:36ch}
-.hero__precision{font-size:.88rem;margin-top:14px}
+.hero{padding:var(--e3) 0 var(--e6);overflow-x:clip}
+.hero .conteneur{display:grid;gap:var(--e5)}
+.hero__sous-titre{font-size:1.08rem;margin:var(--e2) 0 var(--e3);max-width:36ch}
+.hero__precision{font-size:1rem;margin-top:var(--e2)}
 .hero__visuel{position:relative;justify-self:center;width:min(260px,68vw);margin-right:14%}
 .hero__renarde{position:absolute;width:46%;right:-26%;bottom:-4%}
 
 /* 2 à 4. Promesses */
-.promesse .conteneur{display:grid;gap:32px;align-items:center}
-.promesse h2{margin-bottom:14px}
+.promesse .conteneur{display:grid;gap:var(--e4);align-items:center}
+.promesse h2{margin-bottom:var(--e2)}
 .promesse__texte p{font-size:1.05rem;max-width:40ch}
-.scene{background:var(--blanc);border-radius:var(--rayon);box-shadow:var(--ombre);padding:24px;position:relative;overflow:hidden}
+.scene{background:var(--blanc);border-radius:var(--rayon);box-shadow:var(--ombre);padding:var(--e3);position:relative;overflow:hidden}
 .scene__etiquette{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--taupe)}
 
 /* Promesse 1 : l'objectif devient des étapes, puis le prochain pas est mis en avant */
-.scene--etapes .objectif-nom{display:block;font-size:1.5rem;margin:6px 0 18px}
-.etapes{display:grid;gap:10px}
-.etape{display:flex;align-items:center;gap:12px;background:var(--creme);border-radius:var(--rayon-controle);padding:12px 14px;font-size:.95rem;position:relative}
+.scene--etapes .objectif-nom{display:block;font-size:1.5rem;margin:var(--e1) 0 var(--e2)}
+.etapes{display:grid;gap:var(--e1)}
+.etape{display:flex;align-items:center;gap:12px;background:var(--creme);border-radius:var(--rayon-controle);padding:12px 14px;font-size:1rem;position:relative}
 .etape > *{position:relative;z-index:1}
 .etape__num{width:26px;height:26px;border-radius:50%;background:var(--blanc);display:grid;place-items:center;font-size:.8rem;font-weight:600;flex:none}
 .etape--prochain::before{content:"";position:absolute;inset:0;border-radius:var(--rayon-controle);background:var(--terracotta-fonce);opacity:0}
@@ -97,8 +102,8 @@ h3{font-size:1.22rem}
 .etape--prochain.est-prochain .etape__num{color:var(--terracotta-fonce)}
 
 /* Promesse 2 : la tâche se coche, avec la petite gerbe de confettis */
-.tache{display:flex;align-items:center;gap:14px;background:var(--creme);border-radius:var(--rayon-controle);padding:16px;margin-top:18px}
-.tache + .tache{margin-top:10px}
+.tache{display:flex;align-items:center;gap:14px;background:var(--creme);border-radius:var(--rayon-controle);padding:var(--e2);margin-top:var(--e2)}
+.tache + .tache{margin-top:var(--e1)}
 .tache__case{width:28px;height:28px;border-radius:50%;flex:none;position:relative;background:var(--blanc);box-shadow:inset 0 0 0 2px var(--taupe)}
 .tache__case::after{content:"";position:absolute;inset:0;border-radius:50%;
   background:var(--sauge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFDFC' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/62% no-repeat;
@@ -110,59 +115,59 @@ h3{font-size:1.22rem}
 .confetti{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity}
 
 /* Promesse 3 : la progression monte, puis la renarde fête l'objectif */
-.progression__titre{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:6px 0 12px}
+.progression__titre{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:var(--e1) 0 var(--e2)}
 .progression__titre .objectif-nom{font-size:1.25rem}
 .progression__pourcent{font-weight:600;font-variant-numeric:tabular-nums}
 .barre{height:14px;border-radius:999px;background:var(--creme);overflow:hidden}
 .barre__remplissage{height:100%;background:var(--sauge);border-radius:999px;transform-origin:left center;transform:scaleX(0);transition:transform .45s cubic-bezier(.3,.7,.3,1)}
-.progression__fin{text-align:center;margin-top:20px}
+.progression__fin{text-align:center;margin-top:var(--e3)}
 .progression__fin img{width:150px;margin:0 auto 6px}
-.progression__fin p{font-size:.95rem;color:var(--taupe)}
+.progression__fin p{font-size:1rem;color:var(--taupe)}
 .js .progression__fin{opacity:0}
 
 /* 5. Le reste de l'app */
-.cartes{display:grid;gap:20px;margin-top:36px}
-.carte{background:var(--blanc);border-radius:var(--rayon);box-shadow:var(--ombre);padding:22px;display:grid;gap:12px;align-content:start}
-.carte p{font-size:.95rem;color:var(--taupe)}
-.carte__capture{border-radius:12px;overflow:hidden;margin-bottom:6px;background:var(--creme);padding:16px 12px;display:flex;justify-content:center;align-items:flex-start}
+.cartes{display:grid;gap:var(--e3);margin-top:var(--e4)}
+.carte{background:var(--blanc);border-radius:var(--rayon);box-shadow:var(--ombre);padding:var(--e3);display:grid;gap:var(--e2);align-content:start}
+.carte p{font-size:1rem;color:var(--taupe)}
+.carte__capture{border-radius:12px;overflow:hidden;background:var(--creme);padding:var(--e2) 12px;display:flex;justify-content:center;align-items:flex-start}
 .carte__capture img{width:100%;height:auto;max-height:420px;object-fit:contain}
-.carte__capture--duo{flex-direction:column;align-items:center;gap:14px}
+.carte__capture--duo{flex-direction:column;align-items:center;gap:var(--e2)}
 
 /* 6. Formules */
-.formules{display:grid;gap:20px;margin:36px auto 0;max-width:880px;text-align:left}
-.formule{background:var(--blanc);border-radius:var(--rayon);box-shadow:var(--ombre);padding:28px 24px;display:flex;flex-direction:column}
+.formules{display:grid;gap:var(--e3);margin:var(--e4) auto 0;max-width:880px;text-align:left}
+.formule{background:var(--blanc);border-radius:var(--rayon);box-shadow:var(--ombre);padding:var(--e4) var(--e3);display:flex;flex-direction:column}
 .formule h3{font-size:1.45rem}
-.formule__prix{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:2.1rem;line-height:1.15;margin-top:14px}
-.formule__detail{font-size:.92rem;color:var(--taupe)}
-.formule__liste{display:grid;gap:10px;margin:22px 0 0;font-size:.95rem}
+.formule__prix{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:2.1rem;line-height:1.15;margin-top:var(--e2)}
+.formule__detail{font-size:1rem;color:var(--taupe)}
+.formule__liste{display:grid;gap:var(--e1);margin:var(--e3) 0 0;font-size:1rem}
 .formule__liste li{display:flex;gap:10px;align-items:flex-start}
 .formule__liste li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;
   background:var(--sauge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFDFC' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/64% no-repeat}
 .formule--plus{box-shadow:var(--ombre-forte)}
-.formule__mention{align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--terracotta-fonce);background:var(--creme);border-radius:999px;padding:4px 12px;margin-bottom:12px}
-.formule__autre{margin-top:6px;font-size:.98rem}
-.formules__conditions{max-width:62ch;margin:22px auto 0;font-size:.82rem;text-align:center}
+.formule__mention{align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--terracotta-fonce);background:var(--creme);border-radius:999px;padding:4px 12px;margin-bottom:var(--e2)}
+.formule__autre{margin-top:var(--e1);font-size:1rem}
+.formules__conditions{max-width:62ch;margin:var(--e3) auto 0;font-size:1rem;text-align:center}
 
 /* 7. Fin de page et pied de page */
-.final{padding-bottom:56px}
-.final h2{margin-bottom:24px}
-.pied{padding:36px 0 48px;font-size:.9rem;color:var(--taupe-creme)}
+.final{padding-bottom:var(--e5)}
+.final h2{margin-bottom:var(--e3)}
+.pied{padding:var(--e4) 0 var(--e5);font-size:1rem;color:var(--taupe-creme)}
 .pied__contact{font-weight:600;color:var(--brun)}
-.pied ul{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px}
-.pied a{text-decoration:none;display:inline-block;padding:4px 0}
+.pied ul{display:flex;flex-wrap:wrap;gap:0 var(--e3);margin-top:var(--e1)}
+.pied a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .pied a:hover{text-decoration:underline}
-.pied__copyright{margin-top:16px}
+.pied__copyright{margin-top:var(--e2)}
 
 @media (min-width:860px){
   .section{padding:96px 0}
-  .hero{padding:72px 0 96px}
+  .hero{padding:var(--e6) 0 96px}
   .hero .conteneur{grid-template-columns:1.15fr .85fr;align-items:center}
   .hero__visuel{width:280px}
-  .promesse .conteneur{grid-template-columns:1fr 1fr;gap:72px}
+  .promesse .conteneur{grid-template-columns:1fr 1fr;gap:var(--e6)}
   .promesse--inverse .scene{order:-1}
   .cartes{grid-template-columns:repeat(2,1fr)}
   .carte--large{grid-column:1 / -1}
-  .carte--large .carte__capture--duo{flex-direction:row;justify-content:center;align-items:flex-start;gap:24px}
+  .carte--large .carte__capture--duo{flex-direction:row;justify-content:center;align-items:flex-start;gap:var(--e3)}
   .carte--large .carte__capture--duo img{width:auto;max-width:48%}
   .formules{grid-template-columns:1fr 1fr}
 }
@@ -178,8 +183,21 @@ h3{font-size:1.22rem}
 .etape--prochain{transition:opacity .35s ease,transform .4s ease,color .3s ease}
 .js .scene--etapes .etape--prochain.est-prochain{transform:scale(1.03)}
 
-/* Libellé du bouton : version courte sous 400 px pour tenir sur une ligne */
 .bouton{white-space:nowrap}
-.bouton__court{display:none}
-@media (max-width:399px){.bouton__long{display:none}.bouton__court{display:inline}}
+
+/* ---------- Mobile (moins de 768 px) ---------- */
+@media (max-width:767px){
+  /* Haut de page centré, titre réduit d'environ 13 % pour laisser voir le haut du téléphone dès l'arrivée */
+  .hero{padding-top:var(--e2)}
+  .hero .conteneur{gap:var(--e4)}
+  .hero__texte{text-align:center}
+  h1{font-size:clamp(1.75rem,7.5vw,2.6rem)}
+  .hero__sous-titre{margin-left:auto;margin-right:auto}
+  .entete .conteneur{height:60px}
+
+  /* Bouton de l'en-tête : plus petit, et seulement une fois le bouton du haut de page dépassé */
+  .bouton--entete{min-height:40px;font-size:16px;padding:8px 16px}
+  .js .bouton--entete{opacity:0;visibility:hidden;transform:translateY(-6px)}
+  .js.cta-depasse .bouton--entete{opacity:1;visibility:visible;transform:none}
+}
 .formule__prix,.progression__pourcent{font-variant-numeric:lining-nums tabular-nums}

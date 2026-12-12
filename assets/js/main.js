@@ -117,4 +117,20 @@
   }, { threshold: 0.35 });
 
   document.querySelectorAll('.apparition').forEach(function (el) { observateur.observe(el); });
+
+  /* En-tête sur mobile : le bouton n'apparaît qu'une fois le bouton du haut de page sorti de l'écran,
+     pour ne pas lui faire concurrence. Sur ordinateur, le CSS le laisse toujours visible. */
+  var boutonHero = document.querySelector('.bouton--hero');
+  if (boutonHero) {
+    var enAttente = false;
+    var majEntete = function () {
+      enAttente = false;
+      document.documentElement.classList.toggle('cta-depasse', boutonHero.getBoundingClientRect().bottom <= 0);
+    };
+    // Écoute passive du défilement, une seule mesure par image affichée.
+    window.addEventListener('scroll', function () {
+      if (!enAttente) { enAttente = true; requestAnimationFrame(majEntete); }
+    }, { passive: true });
+    majEntete();
+  }
 })();
