@@ -29,9 +29,9 @@ body{background:var(--creme);color:var(--brun);font:400 16px/1.6 "Poppins",syste
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 ul,ol{list-style:none}
-:focus-visible{outline:3px solid var(--terracotta-fonce);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid var(--brun);outline-offset:3px;border-radius:8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lien-evitement{position:absolute;left:12px;top:-60px;z-index:20;background:var(--blanc);padding:10px 16px;border-radius:999px;box-shadow:var(--ombre-forte);font-weight:600}
+.lien-evitement{position:absolute;left:12px;top:-120px;z-index:20;background:var(--blanc);padding:10px 16px;border-radius:999px;box-shadow:var(--ombre-forte);font-weight:600}
 .lien-evitement:focus{top:12px}
 
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.18;letter-spacing:-.005em}
@@ -48,17 +48,21 @@ h3{font-size:1.22rem}
 
 /* Boutons. Texte 19 px gras : « grand texte » au sens WCAG, AA sur terracotta. */
 .bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;background:var(--terracotta);color:#fff;text-decoration:none;
-  font:700 19px/1 "Poppins",sans-serif;padding:16px 26px;border-radius:999px;box-shadow:var(--ombre-forte);transition:background-color .2s ease}
-.bouton:hover{background:var(--terracotta-fonce)}
+  font:700 19px/1 "Poppins",sans-serif;padding:16px 26px;border-radius:999px;box-shadow:var(--ombre-forte);transition:opacity .2s ease,box-shadow .2s ease}
+/* Survol et appui : toujours le même terracotta, avec une ombre un peu plus présente ou une légère transparence. */
+.bouton:hover{box-shadow:0 10px 26px rgba(75,46,42,.18)}
+.bouton:active{opacity:.88;box-shadow:var(--ombre)}
 .bouton svg{width:22px;height:22px;flex:none}
-.bouton--entete{min-height:44px;font-size:15px;padding:10px 18px;background:var(--terracotta-fonce);box-shadow:none}
-.bouton--entete:hover{background:var(--brun)}
+.bouton--entete{min-height:44px;font-size:19px;padding:10px 18px;box-shadow:none}
+.bouton--entete:hover{box-shadow:var(--ombre-forte)}
 
 /* En-tête */
 .entete{position:sticky;top:0;z-index:10;background:rgba(248,241,237,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .entete .conteneur{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.45rem;text-decoration:none}
-.logo img{width:32px;height:32px;border-radius:9px}
+.logo img{width:36px;height:36px;flex:none}
+.logo--pied{font-size:1.2rem;color:var(--brun);margin-bottom:10px}
+.logo--pied img{width:30px;height:30px}
 
 /* Cadre d'iPhone et emplacements de capture */
 .iphone{background:var(--brun);border-radius:46px;padding:10px;box-shadow:var(--ombre-forte)}
