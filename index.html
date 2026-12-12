@@ -2,227 +2,223 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Clarifie un objectif, vérifie qu’il tient dans ton quotidien et avance avec un plan d’action adaptable, un Habit Tracker et un suivi personnalisé.">
-  <meta name="keywords" content="objectifs, IA, intelligence artificielle, productivité, accompagnement, micro-actions, planification">
-  <meta name="author" content="Hariny DJEARAMANE">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sheedoz – Les autres apps organisent ta journée. Sheedoz fait avancer tes projets.</title>
+  <meta name="description" content="Sheedoz transforme ton objectif en étapes concrètes. Même les jours où tu bloques, 5 minutes suffisent pour lancer la suivante. Gratuit pour commencer, sur iPhone.">
+  <link rel="canonical" href="https://www.sheedoz.app/">
+  <meta name="theme-color" content="#F8F1ED">
 
-  <!-- Open Graph / Facebook -->
+  <!-- Bannière App Store en haut de Safari sur iPhone -->
+  <meta name="apple-itunes-app" content="app-id=6760241820">
+
+  <!-- Partage -->
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Sheedoz">
   <meta property="og:url" content="https://www.sheedoz.app/">
-  <meta property="og:title" content="Sheedoz - Transforme tes objectifs en réalité">
-  <meta property="og:description" content="Clarifie ton objectif, construis un plan d’action adapté à ton quotidien et avance à ton rythme avec Sheedoz.">
-  <meta property="og:image" content="https://www.sheedoz.app/assets/images/logo.png">
+  <meta property="og:title" content="Sheedoz – Les autres apps organisent ta journée. Sheedoz fait avancer tes projets.">
+  <meta property="og:description" content="Ton objectif devient des étapes concrètes. Même les jours où tu bloques, tu avances.">
+  <meta property="og:image" content="https://www.sheedoz.app/assets/images/accueil/og-sheedoz.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sheedoz : les autres apps organisent ta journée, Sheedoz fait avancer tes projets.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sheedoz – Les autres apps organisent ta journée. Sheedoz fait avancer tes projets.">
+  <meta name="twitter:description" content="Ton objectif devient des étapes concrètes. Même les jours où tu bloques, tu avances.">
+  <meta name="twitter:image" content="https://www.sheedoz.app/assets/images/accueil/og-sheedoz.png">
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://www.sheedoz.app/">
-  <meta property="twitter:title" content="Sheedoz - Transforme tes objectifs en réalité">
-  <meta property="twitter:description" content="Clarifie ton objectif, construis un plan d’action adapté à ton quotidien et avance à ton rythme avec Sheedoz.">
-  <meta property="twitter:image" content="https://www.sheedoz.app/assets/images/logo.png">
-
-  <title>Sheedoz - Transforme tes objectifs en réalité</title>
-
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="apple-touch-icon" href="assets/images/logo.png">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- Polices hébergées sur sheedoz.app (aucun appel à Google) -->
+  <link rel="preload" href="assets/fonts/playfair-display-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/accueil.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
-  <!-- Header -->
-  <header class="header" id="header">
-    <div class="container">
-      <div class="header__container">
-        <a href="#" class="logo">
-          <img src="assets/images/logo.png" alt="Sheedoz Logo">
-          <span>Sheedoz</span>
-        </a>
-
-        <!-- Desktop Navigation -->
-        <nav class="nav">
-          <ul class="nav__list">
-            <li><a href="#fonctionnalites" class="nav__link">Fonctionnalités</a></li>
-            <li><a href="#tarifs" class="nav__link">Tarifs</a></li>
-            <li><a href="#contact" class="nav__link">Contact</a></li>
-            <li><a href="https://apps.apple.com/fr/app/sheedoz/id6760241820" class="btn btn--primary">Télécharger</a></li>
-          </ul>
-        </nav>
-
-        <!-- Mobile Menu Toggle -->
-        <button class="menu-toggle" aria-label="Ouvrir le menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-menu">
-      <button class="mobile-menu__close" aria-label="Fermer le menu">&times;</button>
-      <ul class="mobile-menu__list">
-        <li><a href="#fonctionnalites" class="mobile-menu__link">Fonctionnalités</a></li>
-        <li><a href="#tarifs" class="mobile-menu__link">Tarifs</a></li>
-        <li><a href="#contact" class="mobile-menu__link">Contact</a></li>
-        <li><a href="https://apps.apple.com/fr/app/sheedoz/id6760241820" class="btn btn--primary btn--large">Télécharger</a></li>
-      </ul>
+  <header class="entete">
+    <div class="conteneur">
+      <a href="#contenu" class="logo"><img src="assets/images/accueil/logo-96.webp" width="32" height="32" alt="">Sheedoz</a>
+      <a class="bouton bouton--entete" href="https://apps.apple.com/fr/app/sheedoz/id6760241820">Télécharger</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero__container">
-        <div class="hero__content animate-on-scroll">
-          <h1 class="hero__title">Transforme tes objectifs en réalité</h1>
-          <p class="hero__subtitle">
-            Clarifie. Planifie. Passe à l’action.
-          </p>
-          <div class="hero__cta btn-group">
-            <a href="https://apps.apple.com/fr/app/sheedoz/id6760241820" class="btn btn--primary btn--large" id="cta-app-store">
-              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
-              </svg>
-              App Store
-            </a>
+  <main id="contenu">
+    <!-- 1. Haut de page -->
+    <section class="hero" aria-labelledby="titre-hero">
+      <div class="conteneur">
+        <div>
+          <h1 id="titre-hero">Les autres apps organisent ta journée. Sheedoz fait avancer tes projets.</h1>
+          <p class="hero__sous-titre secondaire">Ton objectif devient un plan d'actions claires. Tu coches, tu vois tes progrès, et tu avances à ton rythme.</p>
+          <a class="bouton" href="https://apps.apple.com/fr/app/sheedoz/id6760241820">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+            <span class="bouton__long">Télécharger sur l'App Store</span><span class="bouton__court">Télécharger l'app</span>
+          </a>
+          <p class="hero__precision secondaire">Sur iPhone. Gratuit pour commencer.</p>
+        </div>
+        <div class="hero__visuel">
+          <div class="iphone">
+            <div class="iphone__ecran">
+              <img src="assets/images/accueil/capture-aujourdhui.webp" width="640" height="1392" alt="L'écran Aujourd'hui de Sheedoz : le prochain pas de l'objectif Lancer mon podcast et les priorités du jour" fetchpriority="high">
+            </div>
+          </div>
+          <img class="hero__renarde" src="assets/images/accueil/renarde-encourage.webp" width="400" height="400" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Promesse 1 -->
+    <section class="section promesse" aria-labelledby="titre-promesse-1">
+      <div class="conteneur">
+        <div class="promesse__texte apparition">
+          <h2 id="titre-promesse-1">Même les jours où tu bloques, tu avances.</h2>
+          <p class="secondaire">Sheedoz transforme ton objectif en étapes concrètes. Pour lancer la suivante, 5 minutes suffisent.</p>
+        </div>
+        <div class="scene scene--etapes apparition" data-scene="etapes">
+          <p class="scene__etiquette">Ton objectif</p>
+          <p class="objectif-nom monte">Lancer mon podcast</p>
+          <ol class="etapes">
+            <li class="etape etape--prochain monte"><span class="etape__num" aria-hidden="true">1</span><span>Noter 3 idées d'épisodes</span><span class="etape__badge">Prochain pas · 5 min</span></li>
+            <li class="etape monte"><span class="etape__num" aria-hidden="true">2</span><span>Choisir le nom du podcast</span></li>
+            <li class="etape monte"><span class="etape__num" aria-hidden="true">3</span><span>Enregistrer un épisode test</span></li>
+            <li class="etape monte"><span class="etape__num" aria-hidden="true">4</span><span>Publier le premier épisode</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Promesse 2 -->
+    <section class="section promesse promesse--inverse" aria-labelledby="titre-promesse-2">
+      <div class="conteneur">
+        <div class="promesse__texte apparition">
+          <h2 id="titre-promesse-2">Moins de plans parfaits, plus de pas concrets.</h2>
+          <p class="secondaire">Chaque jour, tu sais quoi faire. Tu coches, et c'est un pas de plus vers ton objectif.</p>
+        </div>
+        <div class="scene scene--coche apparition" data-scene="coche">
+          <p class="scene__etiquette">Aujourd'hui</p>
+          <div class="tache tache--cible"><span class="tache__case" aria-hidden="true"></span><span class="tache__texte">Noter 3 idées d'épisodes</span><span class="tache__duree">5 min</span></div>
+          <div class="tache"><span class="tache__case" aria-hidden="true"></span><span class="tache__texte">Écouter un podcast que j'aime</span><span class="tache__duree">20 min</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Promesse 3 -->
+    <section class="section promesse" aria-labelledby="titre-promesse-3">
+      <div class="conteneur">
+        <div class="promesse__texte apparition">
+          <h2 id="titre-promesse-3">Deviens celle qui finit ce qu'elle commence.</h2>
+          <p class="secondaire">Ta progression se remplit à chaque étape franchie, jusqu'à l'objectif atteint.</p>
+        </div>
+        <div class="scene scene--progression apparition" data-scene="progression">
+          <p class="scene__etiquette">Ta progression</p>
+          <div class="progression__titre">
+            <span class="objectif-nom">Lancer mon podcast</span>
+            <span class="progression__pourcent" aria-hidden="true">0 %</span>
+          </div>
+          <div class="barre" role="progressbar" aria-label="Progression de l'objectif" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <div class="barre__remplissage"></div>
+          </div>
+          <div class="progression__fin">
+            <img src="assets/images/accueil/renarde-fete.webp" width="400" height="400" alt="La renarde de Sheedoz fête l'objectif atteint" loading="lazy" decoding="async">
+            <p>Objectif atteint.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Features Section -->
-  <section class="features section" id="fonctionnalites">
-    <div class="container">
-      <h2 class="text-center animate-on-scroll">Un objectif à la fois, à ton rythme</h2>
-      <p class="text-center text-muted animate-on-scroll">Sheedoz t’aide à clarifier ce qui compte, puis à avancer avec un plan qui s’adapte à ta réalité.</p>
-
-      <div class="features__grid">
-        <div class="card animate-on-scroll">
-          <svg class="card__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <h3 class="card__title">Clarifie un objectif qui te ressemble</h3>
-          <p class="card__description">Un parcours guidé t’aide à préciser ton envie, tes repères de progression, tes disponibilités, ce qui compte pour toi et l’horizon que tu choisis.</p>
-        </div>
-
-        <div class="card animate-on-scroll">
-          <svg class="card__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          <h3 class="card__title">Un plan d’action adapté à ta réalité</h3>
-          <p class="card__description">Après avoir clarifié ton objectif, Sheedoz propose des actions concrètes et un premier pas abordable. Tu peux les planifier dans ton agenda : Sheedoz le complète, sans le remplacer.</p>
-        </div>
-
-        <div class="card animate-on-scroll">
-          <svg class="card__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <h3 class="card__title">Un rythme que tu peux ajuster</h3>
-          <p class="card__description">Reporte une action, ralentis ou mets une étape en pause quand ton quotidien change. Le plan s’adapte à tes choix et à tes contraintes déclarées.</p>
-        </div>
-
-        <div class="card animate-on-scroll">
-          <svg class="card__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <h3 class="card__title">Habit Tracker pour tes actions répétées</h3>
-          <p class="card__description">Suis tes répétitions dans un tableau simple et adapte leur fréquence pour construire une régularité qui te convient.</p>
-        </div>
-
-        <div class="card animate-on-scroll">
-          <svg class="card__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0h6"/></svg>
-          <h3 class="card__title">Une vue claire de ta progression</h3>
-          <p class="card__description">Retrouve une synthèse de tes objectifs et des analyses fondées sur les actions que tu confirmes avoir réalisées.</p>
-        </div>
-
-        <div class="card animate-on-scroll">
-          <svg class="card__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-          <h3 class="card__title">Un journal pour prendre du recul</h3>
-          <p class="card__description">Note tes réflexions et observe ton cheminement au fil du temps, en complément de tes objectifs.</p>
+    <!-- 5. Le reste de l'app -->
+    <section class="section" aria-labelledby="titre-app">
+      <div class="conteneur">
+        <h2 id="titre-app" class="centre apparition">Et tout ce qu'il faut pour tenir le cap</h2>
+        <div class="cartes">
+          <article class="carte apparition">
+            <div class="carte__capture"><img src="assets/images/accueil/capture-assistante.webp" width="720" height="1123" alt="Une conversation avec l'assistante : elle rassure et propose de commencer par 5 minutes" loading="lazy" decoding="async"></div>
+            <h3>Ton assistante</h3>
+            <p>Quand tu bloques, tu lui écris ou tu lui parles. Elle t'aide à y voir clair et te propose un premier pas de 5 minutes.</p>
+          </article>
+          <article class="carte apparition">
+            <div class="carte__capture"><img src="assets/images/accueil/capture-ressources.webp" width="720" height="896" alt="Les ressources : deux quiz et deux e-books" loading="lazy" decoding="async"></div>
+            <h3>Des ressources pour toi</h3>
+            <p>Des quiz pour comprendre ce qui te retient, et des e-books pour avancer à ta façon.</p>
+          </article>
+          <article class="carte carte--large apparition">
+            <div class="carte__capture carte__capture--duo">
+              <img src="assets/images/accueil/capture-planning-todo.webp" width="720" height="735" alt="Le planning en vue To-do, avec les tâches classées par priorité" loading="lazy" decoding="async">
+              <img src="assets/images/accueil/capture-planning-calendrier.webp" width="720" height="938" alt="Le planning en vue Calendrier, avec les actions placées dans la semaine" loading="lazy" decoding="async">
+            </div>
+            <h3>Ton planning</h3>
+            <p>Tes actions en to-do classée par priorité, ou dans le calendrier de ta semaine, pour trouver le bon moment sans te surcharger.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-
-  <!-- Pricing Section -->
-  <section class="pricing section section--alt" id="tarifs">
-    <div class="container">
-      <h2 class="text-center animate-on-scroll">Une formule adaptée à tes besoins</h2>
-      <p class="text-center text-muted animate-on-scroll">Commence avec un objectif pendant ton essai gratuit de 14 jours, puis suis-en jusqu’à trois en même temps avec Sheedoz+.</p>
-
-      <div class="pricing__centered animate-on-scroll" style="max-width: 600px; margin: 0 auto; text-align: center;">
-        <div class="pricing-card__price" style="margin-bottom: 2rem; font-weight: 700;">
-          7,99€
-          <span class="pricing-card__price-note" style="font-weight: 700;">par mois • ou 59,99€/an (−37%)</span>
+    <!-- 6. Formules -->
+    <section class="section" id="tarifs" aria-labelledby="titre-tarifs">
+      <div class="conteneur centre">
+        <h2 id="titre-tarifs" class="apparition">Commence gratuitement</h2>
+        <p class="intro secondaire apparition">Un objectif et son plan, sans frais. Quand tu veux aller plus loin, Sheedoz+ t'ouvre tout.</p>
+        <div class="formules">
+          <article class="formule apparition">
+            <h3>Gratuit</h3>
+            <p class="formule__prix">0 €</p>
+            <p class="formule__detail">Sans limite de durée, sans carte bancaire</p>
+            <ul class="formule__liste">
+              <li>Un objectif à la fois, avec son plan d'actions</li>
+              <li>Ton assistante, 3 messages par jour</li>
+              <li>Ton planning, tes tâches et ta progression</li>
+              <li>Ton journal</li>
+              <li>Le quiz « Ce qui te retient vraiment »</li>
+            </ul>
+          </article>
+          <article class="formule formule--plus apparition">
+            <p class="formule__mention">7 jours gratuits sur l'annuel</p>
+            <h3>Sheedoz+</h3>
+            <p class="formule__prix">59,99 € / an</p>
+            <p class="formule__detail">soit 5 € par mois</p>
+            <p class="formule__autre">ou 9,99 € / mois, sans essai</p>
+            <ul class="formule__liste">
+              <li>Jusqu'à 3 objectifs à la fois, chacun avec son plan</li>
+              <li>Ton assistante, jusqu'à 15 messages par jour</li>
+              <li>Tous les e-books et quiz</li>
+              <li>Tes agendas (Apple, Rappels, Google) et tes analyses</li>
+            </ul>
+          </article>
         </div>
-        <ul class="pricing-card__features" style="display: inline-block; text-align: left; margin-bottom: 2rem;">
-          <li class="pricing-card__feature">Jusqu’à 3 objectifs simultanés</li>
-          <li class="pricing-card__feature">Plans d’action et rythme ajustables</li>
-          <li class="pricing-card__feature">Habit Tracker avec fréquence ajustable</li>
-          <li class="pricing-card__feature">Journal et analyses par objectif</li>
-          <li class="pricing-card__feature">Support prioritaire</li>
-        </ul>
-        <div>
-          <a href="#" class="btn btn--primary btn--large">Essai gratuit 14 jours</a>
-        </div>
+        <p class="formules__conditions secondaire">Abonnement à renouvellement automatique, annulable à tout moment dans les Réglages de ton iPhone, rubrique Abonnements. L'essai de 7 jours est réservé à l'abonnement annuel, une fois par identifiant Apple ; on te prévient 2 jours avant la fin.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer class="footer" id="contact">
-    <div class="container">
-      <div class="footer__container">
-        <!-- Brand -->
-        <div class="footer__brand">
-          <a href="#" class="footer__logo">
-            <img src="assets/images/logo.png" alt="Sheedoz Logo">
-            <span>Sheedoz</span>
-          </a>
-          <p class="footer__tagline">
-            Sheedoz+ · Version 2.0
-          </p>
-        </div>
-
-        <!-- Navigation -->
-        <div class="footer__section">
-          <h4 class="footer__title">Navigation</h4>
-          <ul class="footer__list">
-            <li><a href="#fonctionnalites" class="footer__link">Fonctionnalités</a></li>
-            <li><a href="#tarifs" class="footer__link">Tarifs</a></li>
-            <li><a href="mailto:contact@sheedoz.app" class="footer__link">Contact</a></li>
-          </ul>
-        </div>
-
-        <!-- Legal -->
-        <div class="footer__section">
-          <h4 class="footer__title">Informations légales</h4>
-          <ul class="footer__list">
-            <li><a href="legal/cgu.html" class="footer__link">Conditions d'utilisation</a></li>
-            <li><a href="legal/confidentialite.html" class="footer__link">Politique de confidentialité</a></li>
-            <li><a href="legal/cgv.html" class="footer__link">Conditions de vente</a></li>
-            <li><a href="legal/mentions-legales.html" class="footer__link">Mentions légales</a></li>
-            <li><a href="legal/limites-usage.html" class="footer__link">Limites d'usage</a></li>
-            <li><a href="legal/charte-ia.html" class="footer__link">Charte éthique IA</a></li>
-          </ul>
-        </div>
+    <!-- 7. Fin de page -->
+    <section class="section final centre" aria-labelledby="titre-final">
+      <div class="conteneur apparition">
+        <h2 id="titre-final">Ton prochain pas t'attend.</h2>
+        <a class="bouton" href="https://apps.apple.com/fr/app/sheedoz/id6760241820">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          <span class="bouton__long">Télécharger sur l'App Store</span><span class="bouton__court">Télécharger l'app</span>
+        </a>
       </div>
+    </section>
+  </main>
 
-      <!-- Bottom Bar -->
-      <div class="footer__bottom">
-        <p class="footer__copyright">
-          © 2026 Sheedoz - Hariny DJEARAMANE • SIREN: 902046390
-        </p>
-        <p class="footer__contact">
-          <a href="mailto:contact@sheedoz.app">contact@sheedoz.app</a>
-        </p>
-      </div>
+  <footer class="pied" id="contact">
+    <div class="conteneur">
+      <p>Une question ? <a class="pied__contact" href="mailto:contact@sheedoz.app">contact@sheedoz.app</a></p>
+      <ul>
+        <li><a href="legal/cgu.html">Conditions d'utilisation</a></li>
+        <li><a href="legal/confidentialite.html">Politique de confidentialité</a></li>
+        <li><a href="legal/cgv.html">Conditions de vente</a></li>
+        <li><a href="legal/mentions-legales.html">Mentions légales</a></li>
+        <li><a href="legal/limites-usage.html">Limites d'usage</a></li>
+        <li><a href="legal/charte-ia.html">Charte éthique IA</a></li>
+      </ul>
+      <p class="pied__copyright">© 2026 Sheedoz</p>
     </div>
   </footer>
 
-  <!-- JavaScript -->
   <script src="assets/js/main.js" defer></script>
-
 </body>
 </html>

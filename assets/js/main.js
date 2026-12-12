@@ -1,292 +1,120 @@
-/**
- * SHEEDOZ WEBSITE - Main JavaScript
- * Handles interactions, animations, and user experience enhancements
+/*
+ * Sheedoz – page d'accueil.
+ * Animations option A : transform et opacity seulement, chacune jouée une seule fois
+ * quand sa section entre à l'écran. Aucun suivi, aucun cookie.
  */
+(function () {
+  'use strict';
 
-// ==========================================
-// 1. SMOOTH SCROLL NAVIGATION
-// ==========================================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    const href = this.getAttribute('href');
+  if (!('IntersectionObserver' in window)) {
+    // Navigateur très ancien : tout est affiché directement dans son état final.
+    document.documentElement.classList.remove('js');
+    document.querySelectorAll('.tache--cible').forEach(function (t) { t.classList.add('est-cochee'); });
+    document.querySelectorAll('.barre__remplissage').forEach(function (b) { b.style.transform = 'scaleX(1)'; });
+    document.querySelectorAll('.progression__pourcent').forEach(function (p) { p.textContent = '100 %'; });
+    document.querySelectorAll('.etape--prochain').forEach(function (e) { e.classList.add('est-prochain'); });
+    return;
+  }
 
-    // Skip if href is just "#" (for placeholder links)
-    if (href === '#') {
-      e.preventDefault();
-      return;
-    }
+  /* Promesse 1 : l'objectif, puis les étapes une par une, puis le prochain pas (≈ 2,7 s). */
+  function jouerEtapes(scene) {
+    var lignes = scene.querySelectorAll('.monte');
+    lignes.forEach(function (ligne, i) {
+      setTimeout(function () { ligne.classList.add('est-visible'); }, i === 0 ? 0 : 350 + i * 350);
+    });
+    setTimeout(function () { scene.querySelector('.etape--prochain').classList.add('est-prochain'); }, 2300);
+  }
 
-    const target = document.querySelector(href);
-    if (target) {
-      e.preventDefault();
+  /* Promesse 2 : la case se coche et la petite gerbe part du cercle.
+     Mêmes réglages que l'app (src/features/celebration/particles.ts, niveau « tache ») :
+     14 confettis, 0,95 s, gravité 700, fondu à partir de 65 %, environ 1 sur 10 en brun, pas de crème. */
+  var COULEURS = ['#D6724A', '#B85C3A', '#D9A441', '#A8B9A3'];
+  var BRUN = '#4B2E2A';
 
-      // Close mobile menu if open
-      const mobileMenu = document.querySelector('.mobile-menu');
-      if (mobileMenu) {
-        mobileMenu.classList.remove('open');
+  function couleur(r) {
+    if (r < 0.1) return BRUN;
+    return COULEURS[Math.min(3, Math.floor(((r - 0.1) / 0.9) * 4))];
+  }
+
+  function gerbe(scene, caseEl) {
+    if (!scene.animate) return;
+    var s = scene.getBoundingClientRect();
+    var c = caseEl.getBoundingClientRect();
+    var x0 = c.left - s.left + c.width / 2;
+    var y0 = c.top - s.top + c.height / 2;
+    var duree = 0.95, gravite = 700, pas = 12;
+
+    for (var i = 0; i < 14; i++) {
+      var taille = 5 + 3 * Math.random();
+      var rond = Math.random() < 0.35;
+      var p = document.createElement('span');
+      p.className = 'confetti';
+      p.setAttribute('aria-hidden', 'true');
+      p.style.width = taille + 'px';
+      p.style.height = (rond ? taille : taille * 1.6) + 'px';
+      p.style.borderRadius = rond ? '50%' : '1px';
+      p.style.background = couleur(Math.random());
+      p.style.transform = 'translate(' + x0 + 'px,' + y0 + 'px)';
+      scene.appendChild(p);
+
+      var angle = (-90 + (Math.random() * 130 - 65)) * Math.PI / 180;
+      var vitesse = 220 + 160 * Math.random();
+      var vx = Math.cos(angle) * vitesse, vy = Math.sin(angle) * vitesse;
+      var rotation = Math.random() * 1080 - 540;
+      var images = [];
+      for (var k = 0; k <= pas; k++) {
+        var t = duree * k / pas;
+        var debutFondu = duree * 0.65;
+        images.push({
+          transform: 'translate(' + (x0 + vx * t) + 'px,' + (y0 + vy * t + 0.5 * gravite * t * t) + 'px) rotate(' + rotation * t + 'deg)',
+          opacity: t < debutFondu ? 1 : Math.max(0, 1 - (t - debutFondu) / (duree - debutFondu))
+        });
       }
-
-      // Smooth scroll to target
-      target.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
+      p.animate(images, { duration: duree * 1000, easing: 'linear', fill: 'forwards' })
+        .onfinish = (function (el) { return function () { el.remove(); }; })(p);
     }
-  });
-});
-
-// ==========================================
-// 2. STICKY HEADER WITH SCROLL EFFECT
-// ==========================================
-const header = document.getElementById('header');
-let lastScrollY = window.scrollY;
-
-function handleHeaderScroll() {
-  const scrollY = window.scrollY;
-
-  if (scrollY > 50) {
-    header.classList.add('header--scrolled');
-  } else {
-    header.classList.remove('header--scrolled');
   }
 
-  lastScrollY = scrollY;
-}
+  function jouerCoche(scene) {
+    setTimeout(function () {
+      var tache = scene.querySelector('.tache--cible');
+      tache.classList.add('est-cochee');
+      gerbe(scene, tache.querySelector('.tache__case'));
+    }, 600);
+  }
 
-// Throttle scroll events for performance
-let ticking = false;
-window.addEventListener('scroll', () => {
-  if (!ticking) {
-    window.requestAnimationFrame(() => {
-      handleHeaderScroll();
-      ticking = false;
+  /* Promesse 3 : 25, 50, 75 puis 100 %, puis la renarde en fondu (≈ 2,9 s). */
+  function jouerProgression(scene) {
+    var barre = scene.querySelector('.barre__remplissage');
+    var pourcent = scene.querySelector('.progression__pourcent');
+    [25, 50, 75, 100].forEach(function (v, i) {
+      setTimeout(function () {
+        barre.style.transform = 'scaleX(' + v / 100 + ')';
+        pourcent.textContent = v + ' %';
+      }, 250 + i * 550);
     });
-    ticking = true;
-  }
-});
-
-// Initial check
-handleHeaderScroll();
-
-// ==========================================
-// 3. MOBILE MENU TOGGLE
-// ==========================================
-const menuToggle = document.querySelector('.menu-toggle');
-const mobileMenu = document.querySelector('.mobile-menu');
-const mobileMenuClose = document.querySelector('.mobile-menu__close');
-
-if (menuToggle && mobileMenu) {
-  menuToggle.addEventListener('click', () => {
-    mobileMenu.classList.add('open');
-    document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
-  });
-
-  if (mobileMenuClose) {
-    mobileMenuClose.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      document.body.style.overflow = ''; // Restore scrolling
-    });
-  }
-
-  // Close menu when clicking outside
-  mobileMenu.addEventListener('click', (e) => {
-    if (e.target === mobileMenu) {
-      mobileMenu.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-  });
-
-  // Close menu on escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-      mobileMenu.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-  });
-
-  // Close menu when clicking on any mobile menu link
-  document.querySelectorAll('.mobile-menu__link').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      document.body.style.overflow = '';
-    });
-  });
-}
-
-// ==========================================
-// 4. INTERSECTION OBSERVER FOR ANIMATIONS
-// ==========================================
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('animate-in');
-      observer.unobserve(entry.target); // Stop observing once animated
-    }
-  });
-}, observerOptions);
-
-// Observe all elements with .animate-on-scroll class
-document.querySelectorAll('.animate-on-scroll').forEach(el => {
-  observer.observe(el);
-});
-
-// ==========================================
-// 5. APP STORE CTA LINKS
-// ==========================================
-function detectPlatform() {
-  // App Store URL (update with real URL when the app is published)
-  const appStoreURL = 'https://apps.apple.com/fr/app/sheedoz/id6760241820';
-
-  // Get all App Store CTA buttons
-  const appStoreBtns = document.querySelectorAll('#cta-app-store, [href*="apps.apple.com"]');
-
-  // Update all App Store links
-  appStoreBtns.forEach(btn => {
-    if (!btn.href || btn.href.includes('#')) {
-      btn.href = appStoreURL;
-    }
-  });
-}
-
-// Run platform detection on load
-detectPlatform();
-
-// ==========================================
-// 6. IMPROVED FOCUS MANAGEMENT (Accessibility)
-// ==========================================
-// Add visible focus indicator when navigating with keyboard
-let isUsingMouse = false;
-
-document.addEventListener('mousedown', () => {
-  isUsingMouse = true;
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Tab') {
-    isUsingMouse = false;
-  }
-});
-
-// ==========================================
-// 7. HANDLE EXTERNAL LINK SECURITY
-// ==========================================
-// Add rel="noopener noreferrer" to all external links for security
-document.querySelectorAll('a[href^="http"]').forEach(link => {
-  const url = new URL(link.href);
-  if (url.hostname !== window.location.hostname) {
-    link.setAttribute('rel', 'noopener noreferrer');
-  }
-});
-
-// ==========================================
-// 8. CONSOLE MESSAGE (Easter Egg)
-// ==========================================
-console.log(
-  '%cSheedoz 💡',
-  'font-size: 24px; font-weight: bold; color: #D6724A; font-family: "Playfair Display", serif;'
-);
-console.log(
-  '%cTu fouilles dans la console ? Tu as l\'esprit curieux ! 🔍\nOn recrute des développeuses passionnées. Envoie ton CV à contact@sheedoz.app',
-  'font-size: 14px; color: #4B2E2A; font-family: "Poppins", sans-serif;'
-);
-
-// ==========================================
-// 9. PERFORMANCE OPTIMIZATION
-// ==========================================
-// Lazy load images if Intersection Observer is supported
-if ('IntersectionObserver' in window) {
-  const lazyImages = document.querySelectorAll('img[loading="lazy"]');
-
-  const imageObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const img = entry.target;
-        if (img.dataset.src) {
-          img.src = img.dataset.src;
-          img.removeAttribute('data-src');
-        }
-        imageObserver.unobserve(img);
+    setTimeout(function () {
+      var fin = scene.querySelector('.progression__fin');
+      if (fin.animate) {
+        fin.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease', fill: 'forwards' });
+      } else {
+        fin.style.opacity = 1;
       }
+    }, 2350);
+  }
+
+  var SCENES = { etapes: jouerEtapes, coche: jouerCoche, progression: jouerProgression };
+
+  var observateur = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (entree) {
+      if (!entree.isIntersecting) return;
+      var el = entree.target;
+      observateur.unobserve(el);
+      el.classList.add('est-visible');
+      var jouer = SCENES[el.getAttribute('data-scene')];
+      if (jouer) setTimeout(function () { jouer(el); }, 250);
     });
-  });
+  }, { threshold: 0.35 });
 
-  lazyImages.forEach(img => imageObserver.observe(img));
-}
-
-// ==========================================
-// 10. ANALYTICS TRACKING (Placeholder)
-// ==========================================
-// Track CTA clicks
-function trackCTAClick(buttonId, platform) {
-  // Placeholder for analytics tracking (Google Analytics, PostHog, etc.)
-  console.log(`CTA clicked: ${buttonId} - ${platform}`);
-
-  // Example: Google Analytics
-  // if (window.gtag) {
-  //   gtag('event', 'cta_click', {
-  //     'button_id': buttonId,
-  //     'platform': platform
-  //   });
-  // }
-}
-
-// Add tracking to all CTA buttons
-document.querySelectorAll('.btn--primary, .btn--secondary').forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    const buttonText = btn.textContent.trim();
-    const platform = buttonText.includes('App Store') ? 'iOS' : 'Web';
-    trackCTAClick(btn.id || 'unknown', platform);
-  });
-});
-
-// ==========================================
-// 11. ERROR HANDLING
-// ==========================================
-// Log errors to console (in production, send to error tracking service)
-window.addEventListener('error', (e) => {
-  console.error('JavaScript Error:', e.message, e.filename, e.lineno, e.colno);
-});
-
-// ==========================================
-// 12. PAGE LOAD COMPLETE
-// ==========================================
-window.addEventListener('load', () => {
-  // Hide loading spinner if any
-  const loader = document.querySelector('.loader');
-  if (loader) {
-    loader.style.display = 'none';
-  }
-
-  // Log page load time for performance monitoring
-  if (window.performance) {
-    const perfData = window.performance.timing;
-    const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
-    console.log(`Page loaded in ${pageLoadTime}ms`);
-  }
-});
-
-// ==========================================
-// 13. BROWSER COMPATIBILITY CHECKS
-// ==========================================
-// Check for essential features and show warning if not supported
-function checkBrowserCompatibility() {
-  const requiredFeatures = [
-    'IntersectionObserver',
-    'fetch',
-    'Promise'
-  ];
-
-  const unsupportedFeatures = requiredFeatures.filter(feature => !(feature in window));
-
-  if (unsupportedFeatures.length > 0) {
-    console.warn('Some features may not work in your browser:', unsupportedFeatures);
-    // In production, you might want to show a polite upgrade message
-  }
-}
-
-checkBrowserCompatibility();
+  document.querySelectorAll('.apparition').forEach(function (el) { observateur.observe(el); });
+})();
