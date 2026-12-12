@@ -20,7 +20,7 @@ sheedoz-website/
 │   ├── js/
 │   │   └── main.js           # Interactions & animations
 │   ├── images/
-│   │   └── logo.png          # Sheedoz logo
+│   │   └── logo.png          # Renarde Sheedoz (ancien emplacement du logo, conservé pour les liens extérieurs)
 │   └── fonts/                # (optional) Self-hosted fonts
 ├── legal/
 │   ├── cgu.html              # Terms of Service
