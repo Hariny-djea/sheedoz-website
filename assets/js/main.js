@@ -128,6 +128,34 @@
     }, 600);
   }
 
+  /* Page « Atteindre ses objectifs » : pluie de confettis légère, une seule fois, quand la barre atteint 100 %.
+     Rien si « Réduire les animations » est activé. */
+  function pluie(scene) {
+    if (!scene.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var teintes = ['#D6724A', '#D9A441', '#A8B9A3'];
+    var largeur = scene.clientWidth, hauteur = scene.clientHeight;
+    for (var i = 0; i < 36; i++) {
+      var taille = 6 + 4 * Math.random();
+      var p = document.createElement('span');
+      p.className = 'confetti';
+      p.setAttribute('aria-hidden', 'true');
+      p.style.width = taille + 'px';
+      p.style.height = (i % 3 ? taille * 1.6 : taille) + 'px';
+      p.style.borderRadius = i % 3 ? '1px' : '50%';
+      p.style.background = teintes[i % teintes.length];
+      p.style.opacity = 0;
+      scene.appendChild(p);
+
+      var x = Math.random() * largeur, derive = Math.random() * 80 - 40, tour = Math.random() * 1080 - 540;
+      p.animate([
+        { transform: 'translate(' + x + 'px,-20px) rotate(0deg)', opacity: 1 },
+        { opacity: 1, offset: 0.75 },
+        { transform: 'translate(' + (x + derive) + 'px,' + (hauteur + 20) + 'px) rotate(' + tour + 'deg)', opacity: 0 }
+      ], { duration: 1800 + 900 * Math.random(), delay: 600 * Math.random(), easing: 'cubic-bezier(.3,.2,.7,.9)' })
+        .onfinish = (function (el) { return function () { el.remove(); }; })(p);
+    }
+  }
+
   /* Promesse 3 : de 40 % à 60, 80 puis 100 %, puis la renarde en fondu (≈ 2,9 s). */
   function jouerProgression(scene) {
     var barre = scene.querySelector('.barre__remplissage');
@@ -138,6 +166,7 @@
         pourcent.textContent = v + ' %';
       }, 800 + i * 550);
     });
+    if (scene.hasAttribute('data-confettis')) setTimeout(function () { pluie(scene); }, 1900);
     setTimeout(function () {
       var fin = scene.querySelector('.progression__fin');
       if (fin.animate) {
