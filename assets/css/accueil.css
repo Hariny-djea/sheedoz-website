@@ -270,3 +270,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .visuel{background:var(--blanc);border-radius:var(--rayon);box-shadow:var(--ombre);padding:var(--e2);display:flex;justify-content:center}
 .visuel img{border-radius:12px;width:auto;max-width:100%;max-height:480px}
 @media (min-width:860px){.formules{grid-template-columns:1fr 1fr;max-width:880px}}
+
+/* Petits écrans : l'étiquette « Prochain pas » passe sous le texte de l'étape, pour ne rien couper */
+@media (max-width:520px){
+  .etapes{grid-template-columns:minmax(0,1fr)}
+  .etape--prochain{flex-wrap:wrap;row-gap:var(--e1)}
+  .etape--prochain > span:nth-child(2){flex:1 1 calc(100% - 38px);min-width:0}
+  .etape--prochain .etape__badge{margin-left:38px}
+}
