@@ -54,7 +54,6 @@ h3{font-size:1.22rem}
 /* Survol et appui : toujours le même terracotta, avec une ombre un peu plus présente ou une légère transparence. */
 .bouton:hover{box-shadow:0 10px 26px rgba(75,46,42,.18)}
 .bouton:active{opacity:.88;box-shadow:var(--ombre)}
-.bouton svg{width:22px;height:22px;flex:none}
 .bouton--entete{min-height:44px;font-size:19px;padding:10px 18px;box-shadow:none;position:relative;
   transition:opacity .25s ease,transform .25s ease,visibility .25s,box-shadow .2s ease}
 .bouton--entete:hover{box-shadow:var(--ombre-forte)}
@@ -119,7 +118,7 @@ h3{font-size:1.22rem}
 .progression__titre .objectif-nom{font-size:1.25rem}
 .progression__pourcent{font-weight:600;font-variant-numeric:tabular-nums}
 .barre{height:14px;border-radius:999px;background:var(--creme);overflow:hidden}
-.barre__remplissage{height:100%;background:var(--sauge);border-radius:999px;transform-origin:left center;transform:scaleX(0);transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.barre__remplissage{height:100%;background:var(--sauge);border-radius:999px;transform-origin:left center;transform:scaleX(.4);transition:transform .45s cubic-bezier(.3,.7,.3,1)}
 .progression__fin{text-align:center;margin-top:var(--e3)}
 .progression__fin img{width:150px;margin:0 auto 6px}
 .progression__fin p{font-size:1rem;color:var(--taupe)}
@@ -134,17 +133,18 @@ h3{font-size:1.22rem}
 .carte__capture--duo{flex-direction:column;align-items:center;gap:var(--e2)}
 
 /* 6. Formules */
-.formules{display:grid;gap:var(--e3);margin:var(--e4) auto 0;max-width:880px;text-align:left}
+.formules{margin:var(--e4) auto 0;max-width:480px;text-align:left}
 .formule{background:var(--blanc);border-radius:var(--rayon);box-shadow:var(--ombre);padding:var(--e4) var(--e3);display:flex;flex-direction:column}
 .formule h3{font-size:1.45rem}
 .formule__prix{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:2.1rem;line-height:1.15;margin-top:var(--e2)}
 .formule__detail{font-size:1rem;color:var(--taupe)}
+.formule__essai{font-weight:600;color:var(--terracotta-fonce);margin-top:var(--e1)}
+.formule__mensuel{font-size:1rem;color:var(--taupe);margin-top:var(--e2)}
 .formule__liste{display:grid;gap:var(--e1);margin:var(--e3) 0 0;font-size:1rem}
 .formule__liste li{display:flex;gap:10px;align-items:flex-start}
 .formule__liste li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;
   background:var(--sauge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFDFC' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/64% no-repeat}
 .formule--plus{box-shadow:var(--ombre-forte)}
-.formule__mention{align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--terracotta-fonce);background:var(--creme);border-radius:999px;padding:4px 12px;margin-bottom:var(--e2)}
 .formules__conditions{max-width:62ch;margin:var(--e3) auto 0;font-size:1rem;text-align:center}
 
 /* 7. Fin de page et pied de page */
@@ -168,7 +168,6 @@ h3{font-size:1.22rem}
   .carte--large{grid-column:1 / -1}
   .carte--large .carte__capture--duo{flex-direction:row;justify-content:center;align-items:flex-start;gap:var(--e3)}
   .carte--large .carte__capture--duo img{width:auto;max-width:48%}
-  .formules{grid-template-columns:1fr 1fr}
 }
 
 /* Apparition des sections : fondu doux et légère montée, une seule fois (classe ajoutée par main.js). */
@@ -193,10 +192,17 @@ h3{font-size:1.22rem}
   h1{font-size:clamp(1.75rem,7.5vw,2.6rem)}
   .hero__sous-titre{margin-left:auto;margin-right:auto}
   .entete .conteneur{height:60px}
-
-  /* Bouton de l'en-tête : plus petit, et seulement une fois le bouton du haut de page dépassé */
-  .bouton--entete{min-height:40px;font-size:16px;padding:8px 16px}
-  .js .bouton--entete{opacity:0;visibility:hidden;transform:translateY(-6px)}
-  .js.cta-depasse .bouton--entete{opacity:1;visibility:visible;transform:none}
 }
 .formule__prix,.progression__pourcent{font-variant-numeric:lining-nums tabular-nums}
+
+/* ---------- Bouton fixe en bas de l'écran (iPhone et petits écrans) ---------- */
+.barre-fixe{display:none}
+@media (max-width:859px){
+  .bouton--entete{display:none}
+  .barre-fixe{display:block;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:12px var(--e3) calc(12px + env(safe-area-inset-bottom));background:var(--creme);
+    box-shadow:0 -6px 18px rgba(75,46,42,.08);visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+  .barre-fixe .bouton{display:flex}
+  .cta-depasse .barre-fixe{visibility:visible;opacity:1;transform:none}
+  /* Le bas de page reste lisible au-dessus du bouton fixe */
+  .pied{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+}

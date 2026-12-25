@@ -83,15 +83,15 @@
     }, 600);
   }
 
-  /* Promesse 3 : 25, 50, 75 puis 100 %, puis la renarde en fondu (≈ 2,9 s). */
+  /* Promesse 3 : de 40 % à 60, 80 puis 100 %, puis la renarde en fondu (≈ 2,9 s). */
   function jouerProgression(scene) {
     var barre = scene.querySelector('.barre__remplissage');
     var pourcent = scene.querySelector('.progression__pourcent');
-    [25, 50, 75, 100].forEach(function (v, i) {
+    [60, 80, 100].forEach(function (v, i) {
       setTimeout(function () {
         barre.style.transform = 'scaleX(' + v / 100 + ')';
         pourcent.textContent = v + ' %';
-      }, 250 + i * 550);
+      }, 800 + i * 550);
     });
     setTimeout(function () {
       var fin = scene.querySelector('.progression__fin');
@@ -118,19 +118,19 @@
 
   document.querySelectorAll('.apparition').forEach(function (el) { observateur.observe(el); });
 
-  /* En-tête sur mobile : le bouton n'apparaît qu'une fois le bouton du haut de page sorti de l'écran,
-     pour ne pas lui faire concurrence. Sur ordinateur, le CSS le laisse toujours visible. */
+  /* Mobile : le bouton fixe du bas n'apparaît qu'une fois le bouton du haut de page sorti de l'écran,
+     pour ne pas lui faire concurrence. Sur ordinateur, le CSS le masque : l'en-tête a déjà le sien. */
   var boutonHero = document.querySelector('.bouton--hero');
   if (boutonHero) {
     var enAttente = false;
-    var majEntete = function () {
+    var majBoutonFixe = function () {
       enAttente = false;
       document.documentElement.classList.toggle('cta-depasse', boutonHero.getBoundingClientRect().bottom <= 0);
     };
     // Écoute passive du défilement, une seule mesure par image affichée.
     window.addEventListener('scroll', function () {
-      if (!enAttente) { enAttente = true; requestAnimationFrame(majEntete); }
+      if (!enAttente) { enAttente = true; requestAnimationFrame(majBoutonFixe); }
     }, { passive: true });
-    majEntete();
+    majBoutonFixe();
   }
 })();
