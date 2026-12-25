@@ -146,7 +146,6 @@ h3{font-size:1.22rem}
 .formule .formule__liste{margin-bottom:var(--e4)}
 .bouton--doux{background:#F1E6DF;color:var(--brun);box-shadow:none}
 .formule__essai{font-weight:600;color:var(--terracotta-fonce);margin-top:var(--e1)}
-.formule__note{font-size:.875rem;color:var(--taupe)}
 .formule__liste{display:grid;gap:var(--e2);margin:var(--e3) 0 0;font-size:1rem}
 .formule__liste li{display:flex;gap:10px;align-items:flex-start}
 .formule__liste strong{display:block;font-weight:600;line-height:1.45}
@@ -176,7 +175,7 @@ h3{font-size:1.22rem}
   .cartes{grid-template-columns:repeat(2,1fr)}
   .carte--large{grid-column:1 / -1}
   .carte--large .carte__capture--duo{flex-direction:row;justify-content:center;align-items:flex-start;gap:var(--e3)}
-  .carte--large .carte__capture--duo img{width:auto;max-width:48%}
+  .carte--large .carte__capture--duo img{width:min(48%,var(--l));height:auto}
 }
 
 /* Apparition des sections : fondu doux et légère montée, une seule fois (classe ajoutée par main.js). */
@@ -272,7 +271,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- Pages « Cas d'usage » ---------- */
 .lien-page{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--e1);font-weight:600;color:var(--terracotta-fonce);text-underline-offset:4px}
 .visuel{background:var(--blanc);border-radius:var(--rayon);box-shadow:var(--ombre);padding:var(--e2);display:flex;justify-content:center}
-.visuel img{border-radius:12px;width:auto;max-width:100%;max-height:480px}
+/* --l : largeur finale de l'image, posée dans la page. La place est réservée avant le chargement, le lien « Tarifs » tombe juste. */
+.visuel img{border-radius:12px;width:min(100%,var(--l));height:auto}
 @media (min-width:860px){.formules{grid-template-columns:1fr 1fr;max-width:880px}}
 
 /* Petits écrans : l'étiquette « Prochain pas » passe sous le texte de l'étape, pour ne rien couper */
