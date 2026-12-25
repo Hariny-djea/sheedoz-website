@@ -146,6 +146,7 @@ h3{font-size:1.22rem}
 .formule .formule__liste{margin-bottom:var(--e4)}
 .bouton--doux{background:#F1E6DF;color:var(--brun);box-shadow:none}
 .formule__essai{font-weight:600;color:var(--terracotta-fonce);margin-top:var(--e1)}
+.formule__note{font-size:.875rem;color:var(--taupe)}
 .formule__liste{display:grid;gap:var(--e2);margin:var(--e3) 0 0;font-size:1rem}
 .formule__liste li{display:flex;gap:10px;align-items:flex-start}
 .formule__liste strong{display:block;font-weight:600;line-height:1.45}
