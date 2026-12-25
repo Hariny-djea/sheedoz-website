@@ -1,8 +1,53 @@
 /*
- * Sheedoz – page d'accueil.
+ * Sheedoz – accueil et pages « Cas d'usage ».
  * Animations option A : transform et opacity seulement, chacune jouée une seule fois
  * quand sa section entre à l'écran. Aucun suivi, aucun cookie.
  */
+/* Menu : panneau « Cas d'usage » sur ordinateur, plein écran sur iPhone. */
+(function () {
+  'use strict';
+
+  if (!document.querySelector('.menu')) return;
+  var racine = document.documentElement;
+  var entete = document.querySelector('.entete');
+  var declencheur = document.querySelector('.menu-declencheur');
+  var mega = document.getElementById('mega');
+  var icone = document.querySelector('.menu-icone');
+  var horsMenu = document.querySelectorAll('main, .pied, .lien-evitement');
+  var petit = window.matchMedia('(max-width:859px)');
+
+  function ouvrirMega(ouvert) {
+    declencheur.setAttribute('aria-expanded', ouvert);
+    mega.classList.toggle('est-ouvert', ouvert);
+  }
+  function ouvrirMenu(ouvert) {
+    racine.classList.toggle('menu-ouvert', ouvert);
+    icone.setAttribute('aria-expanded', ouvert);
+    icone.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+    horsMenu.forEach(function (el) { el.inert = ouvert; }); // le clavier et le lecteur d'écran restent dans le menu
+  }
+
+  declencheur.addEventListener('click', function () { ouvrirMega(declencheur.getAttribute('aria-expanded') !== 'true'); });
+  icone.addEventListener('click', function () { ouvrirMenu(icone.getAttribute('aria-expanded') !== 'true'); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (racine.classList.contains('menu-ouvert')) { ouvrirMenu(false); icone.focus(); }
+    else if (mega.classList.contains('est-ouvert')) { ouvrirMega(false); declencheur.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!mega.contains(e.target) && !declencheur.contains(e.target)) ouvrirMega(false);
+  });
+  // Tabulation hors du panneau : il se referme.
+  mega.parentNode.addEventListener('focusout', function (e) {
+    if (e.relatedTarget && !mega.parentNode.contains(e.relatedTarget)) ouvrirMega(false);
+  });
+  entete.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { ouvrirMega(false); ouvrirMenu(false); });
+  });
+  if (petit.addEventListener) petit.addEventListener('change', function () { ouvrirMega(false); ouvrirMenu(false); });
+})();
+
 (function () {
   'use strict';
 
