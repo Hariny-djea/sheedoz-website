@@ -27,13 +27,13 @@
 
   window.Compte = {
     jeton: jeton,
-    valider: async function (type) {
-      return (await appel("POST", "/verify", { type: type, token_hash: jeton })).access_token;
+    surIOS: surIOS,
+    valider: function (type) {
+      return appel("POST", "/verify", { type: type, token_hash: jeton });
     },
     changerMotDePasse: function (motDePasse, session) {
       return appel("PUT", "/user", { password: motDePasse }, session);
     },
-    // La page ne garde aucune session ouverte.
     fermer: function (session) {
       return session ? appel("POST", "/logout?scope=local", null, session).catch(function () {}) : null;
     },

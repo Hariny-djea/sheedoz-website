@@ -25,9 +25,9 @@
 
     <section id="reussite" hidden>
       <h1>Ton adresse est vérifiée</h1>
-      <p>Il ne te reste plus qu’à te connecter dans l’app avec ton e-mail et ton mot de passe.</p>
-      <a class="bouton ios" href="sheedoz://">Ouvrir Sheedoz</a>
-      <p class="note pas-ios">Ouvre Sheedoz sur ton iPhone pour continuer.</p>
+      <p class="ios">Ouvre Sheedoz : tes réponses t’y attendent.</p>
+      <a class="bouton ios" id="ouvrir" href="sheedoz://">Ouvrir Sheedoz</a>
+      <p class="pas-ios">Ouvre Sheedoz sur ton iPhone et connecte-toi avec ton e-mail et ton mot de passe.</p>
     </section>
 
     <section id="inutilisable" hidden>
@@ -38,7 +38,7 @@
     </section>
   </main>
 
-  <script src="/assets/compte.js"></script>
+  <script src="/assets/compte.js?v=2"></script>
   <script>
     (function () {
       var bouton = document.getElementById("confirmer");
@@ -52,7 +52,14 @@
           var session = await Compte.valider("email");
           document.title = "Adresse vérifiée - Sheedoz";
           Compte.afficher("reussite");
-          Compte.fermer(session);
+          // Sur iPhone, l'app reprend cette session : pas de mot de passe à retaper.
+          if (Compte.surIOS && session.refresh_token) {
+            document.getElementById("ouvrir").href = "sheedoz://auth-callback#" + new URLSearchParams({
+              access_token: session.access_token, refresh_token: session.refresh_token
+            });
+          } else {
+            Compte.fermer(session.access_token);
+          }
         } catch (e) {
           if (Compte.lienInutilisable(e)) Compte.afficher("inutilisable");
           else erreur.textContent = Compte.message(e);

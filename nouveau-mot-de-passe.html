@@ -45,7 +45,7 @@
     </section>
   </main>
 
-  <script src="/assets/compte.js"></script>
+  <script src="/assets/compte.js?v=2"></script>
   <script>
     (function () {
       var nouveau = document.getElementById("nouveau");
@@ -80,7 +80,7 @@
         }
         bouton.disabled = true;
         try {
-          if (!session) session = await Compte.valider("recovery");
+          if (!session) session = (await Compte.valider("recovery")).access_token;
           await Compte.changerMotDePasse(nouveau.value, session);
           nouveau.value = confirmation.value = "";
           document.title = "Mot de passe changé - Sheedoz";
