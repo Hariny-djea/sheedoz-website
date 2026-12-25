@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Nouveau mot de passe - Sheedoz</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/compte.css">
+</head>
+<body>
+  <main>
+    <p class="marque">Sheedoz</p>
+    <noscript><p>Active JavaScript dans ton navigateur pour continuer.</p></noscript>
+
+    <section id="depart" hidden>
+      <h1>Choisis ton nouveau mot de passe</h1>
+      <p>Au moins 6 caractères. Tes objectifs et ton journal ne bougent pas.</p>
+      <form id="formulaire" novalidate>
+        <label for="nouveau">Nouveau mot de passe</label>
+        <input id="nouveau" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+        <label for="confirmation">Confirme le mot de passe</label>
+        <input id="confirmation" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+        <button class="lien" id="voir" type="button" aria-pressed="false">Afficher les mots de passe</button>
+        <p class="erreur" id="erreur" role="alert"></p>
+        <button class="bouton" id="enregistrer" type="submit">Enregistrer</button>
+      </form>
+    </section>
+
+    <section id="reussite" hidden>
+      <h1>Ton mot de passe est changé</h1>
+      <p>Connecte-toi dans l’app avec ton e-mail et ton nouveau mot de passe.</p>
+      <a class="bouton ios" href="sheedoz://">Ouvrir Sheedoz</a>
+      <p class="note pas-ios">Ouvre Sheedoz sur ton iPhone pour continuer.</p>
+    </section>
+
+    <section id="inutilisable" hidden>
+      <h1>Ce lien ne fonctionne plus</h1>
+      <p>Il a peut-être déjà servi, ou il date de plus d’une heure. Dans l’app, touche « Mot de passe oublié ? » pour en recevoir un nouveau.</p>
+      <a class="bouton ios" href="sheedoz://">Ouvrir Sheedoz</a>
+      <p class="note pas-ios">Ouvre Sheedoz sur ton iPhone pour continuer.</p>
+    </section>
+  </main>
+
+  <script src="/assets/compte.js"></script>
+  <script>
+    (function () {
+      var nouveau = document.getElementById("nouveau");
+      var confirmation = document.getElementById("confirmation");
+      var bouton = document.getElementById("enregistrer");
+      var voir = document.getElementById("voir");
+      var erreur = document.getElementById("erreur");
+      // Le lien ne sert qu'une fois : la session est gardée en mémoire pour
+      // pouvoir corriger un mot de passe refusé sans redemander d'e-mail.
+      var session = null;
+      Compte.afficher(Compte.jeton ? "depart" : "inutilisable");
+
+      voir.addEventListener("click", function () {
+        var visible = nouveau.type === "password";
+        nouveau.type = confirmation.type = visible ? "text" : "password";
+        voir.textContent = visible ? "Masquer les mots de passe" : "Afficher les mots de passe";
+        voir.setAttribute("aria-pressed", String(visible));
+      });
+
+      document.getElementById("formulaire").addEventListener("submit", async function (evenement) {
+        evenement.preventDefault();
+        erreur.textContent = "";
+        if (nouveau.value.length < 6) {
+          erreur.textContent = "Il est un peu court : choisis au moins 6 caractères.";
+          nouveau.focus();
+          return;
+        }
+        if (nouveau.value !== confirmation.value) {
+          erreur.textContent = "Les deux mots de passe ne sont pas identiques.";
+          confirmation.focus();
+          return;
+        }
+        bouton.disabled = true;
+        try {
+          if (!session) session = await Compte.valider("recovery");
+          await Compte.changerMotDePasse(nouveau.value, session);
+          nouveau.value = confirmation.value = "";
+          document.title = "Mot de passe changé - Sheedoz";
+          Compte.afficher("reussite");
+          Compte.fermer(session);
+        } catch (e) {
+          if (e.code === "same_password") erreur.textContent = "C’est déjà ton mot de passe actuel. Choisis-en un autre.";
+          else if (e.code === "weak_password") erreur.textContent = "Ce mot de passe est trop facile à deviner. Choisis-en un plus long.";
+          else if (Compte.lienInutilisable(e)) Compte.afficher("inutilisable");
+          else erreur.textContent = Compte.message(e);
+        } finally {
+          bouton.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
