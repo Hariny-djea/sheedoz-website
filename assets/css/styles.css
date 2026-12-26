@@ -3,6 +3,14 @@
    Design System from src/theme/
    ========================================== */
 
+/* Polices hébergées sur le site : aucun appel à Google Fonts. */
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/playfair-display-600.woff2") format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:600;font-display:swap;src:url("../fonts/playfair-display-600-italic.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/poppins-400.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-style:italic;font-weight:400;font-display:swap;src:url("../fonts/poppins-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/poppins-600.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/poppins-700.woff2") format("woff2")}
+
 /* ==========================================
    CSS VARIABLES - Design System
    ========================================== */
@@ -880,6 +888,12 @@ img {
 .legal-content a {
   color: var(--color-primary);
   text-decoration: underline;
+}
+
+.legal-content blockquote {
+  margin: 0 0 var(--spacing-md);
+  padding-left: var(--spacing-md);
+  border-left: 3px solid var(--color-primary);
 }
 
 .legal-content strong {
