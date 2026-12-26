@@ -36,81 +36,9 @@
       margin-bottom: 34px;
     }
 
-    .privacy-title {
-      color: #4B2E2A;
-      font-family: var(--font-heading);
-      font-size: clamp(38px, 10vw, 58px);
-      letter-spacing: 0;
-      line-height: 1.05;
-      margin-bottom: 18px;
-    }
-
-    .privacy-intro {
-      color: rgba(75, 46, 42, 0.76);
-      font-size: 16px;
-      line-height: 1.8;
-      margin-bottom: 34px;
-    }
-
-    .privacy-card {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(75, 46, 42, 0.1);
-      border-radius: 28px;
-      box-shadow: 0 20px 46px rgba(75, 46, 42, 0.1);
-      display: grid;
-      gap: 26px;
-      overflow: hidden;
-      padding: 28px;
-    }
-
-    .privacy-section h2 {
-      color: #4B2E2A;
-      font-family: var(--font-heading);
-      font-size: 24px;
-      letter-spacing: 0;
-      line-height: 1.2;
-      margin: 0 0 10px;
-    }
-
-    .privacy-section p,
-    .privacy-section li {
-      color: rgba(75, 46, 42, 0.76);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .privacy-section p {
-      margin: 0;
-    }
-
-    .privacy-section ul {
-      display: grid;
-      gap: 8px;
-      list-style: disc;
-      margin: 0;
-      padding-left: 22px;
-    }
-
-    .privacy-section a {
-      color: #D6724A;
-      font-weight: 600;
-      text-decoration: underline;
-    }
-
     @media (min-width: 900px) {
       .privacy-page {
         padding-top: 72px;
-      }
-
-      .privacy-card {
-        padding: 36px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .privacy-card {
-        border-radius: 24px;
-        padding: 22px;
       }
     }
   </style>
@@ -118,81 +46,51 @@
 <body>
   <main class="privacy-page">
     <div class="container">
-      <div class="privacy-shell">
+      <div class="privacy-shell legal-content">
         <a class="privacy-back" href="../">Retour au Coin</a>
-        <h1 class="privacy-title">Politique de confidentialité du Coin</h1>
-        <p class="privacy-intro">
-          Cette page explique comment les données liées à l’inscription et à l’envoi du Coin, la newsletter éditoriale de Sheedoz, sont utilisées.
-        </p>
+        <!-- texte:debut -->
+      <h1 class="legal-title">Politique de confidentialité du Coin</h1>
+      <p>Cette page explique comment les données liées à l’inscription et à l’envoi du Coin, la newsletter éditoriale de Sheedoz, sont utilisées.</p>
+      <p>Le Coin est actuellement en pause : les inscriptions sont fermées et aucun e-mail n’est envoyé. Cette politique reste valable pour les personnes déjà inscrites.</p>
 
-        <article class="privacy-card">
-          <section class="privacy-section">
-            <h2>Responsable du traitement</h2>
-            <p>
-              Le Coin est édité par Hariny DJEARAMANE pour Sheedoz. Pour toute question liée à tes données, tu peux écrire à <a href="mailto:contact@sheedoz.app">contact@sheedoz.app</a>.
-            </p>
-          </section>
+      <h2>Responsable du traitement</h2>
+      <p>Le Coin est édité par Hariny DJEARAMANE, entrepreneur individuel (EI), pour Sheedoz : 86 Rue Condorcet, 94450 Limeil-Brévannes, France. SIREN : 902 046 390. Pour toute question liée à tes données, tu peux écrire à <a href="mailto:contact@sheedoz.app">contact@sheedoz.app</a>.</p>
 
-          <section class="privacy-section">
-            <h2>Données collectées</h2>
-            <ul>
-              <li>ton adresse email ;</li>
-              <li>la date et l’heure de ton consentement ;</li>
-              <li>la source d’inscription, par exemple la page publique du Coin ;</li>
-              <li>la version du texte de consentement accepté ;</li>
-              <li>les paramètres de campagne éventuellement présents dans l’URL, comme utm_source, utm_medium ou utm_campaign.</li>
-            </ul>
-          </section>
+      <h2>Données collectées</h2>
+      <ul>
+        <li>ton adresse email ;</li>
+        <li>la date et l’heure de ton consentement ;</li>
+        <li>la source d’inscription, par exemple la page publique du Coin ;</li>
+        <li>la version du texte de consentement accepté ;</li>
+        <li>les paramètres de campagne éventuellement présents dans l’URL, comme utm_source, utm_medium ou utm_campaign.</li>
+        <li>ton prénom, si tu t’es inscrite depuis l’application ;</li>
+        <li>ton navigateur et une empreinte de ton adresse IP, enregistrés comme preuve de ton inscription.</li>
+      </ul>
 
-          <section class="privacy-section">
-            <h2>Finalité</h2>
-            <p>
-              Ces données servent uniquement à gérer ton inscription au Coin, t’envoyer les emails de la newsletter, conserver la preuve de ton consentement et respecter tes choix d’inscription ou de désinscription.
-            </p>
-          </section>
+      <h2>Finalité</h2>
+      <p>Ces données servent uniquement à gérer ton inscription au Coin, t’envoyer les emails de la newsletter, conserver la preuve de ton consentement et respecter tes choix d’inscription ou de désinscription.</p>
 
-          <section class="privacy-section">
-            <h2>Base légale</h2>
-            <p>
-              L’envoi du Coin repose sur ton consentement explicite. La case d’inscription n’est jamais cochée par défaut, et l’inscription à la newsletter reste séparée de la création d’un compte Sheedoz.
-            </p>
-          </section>
+      <h2>Base légale</h2>
+      <p>L’envoi du Coin repose sur ton consentement explicite. La case d’inscription n’est jamais cochée par défaut, et l’inscription à la newsletter reste séparée de la création d’un compte Sheedoz.</p>
 
-          <section class="privacy-section">
-            <h2>Désinscription</h2>
-            <p>
-              Tu peux retirer ton consentement à tout moment via le lien de désinscription présent dans chaque email du Coin. Après désinscription, ton adresse peut être conservée uniquement pour éviter de te réinscrire par erreur et documenter ton choix.
-            </p>
-          </section>
+      <h2>Désinscription</h2>
+      <p>Tu peux retirer ton consentement à tout moment via le lien de désinscription présent dans chaque email du Coin. Après désinscription, ton adresse peut être conservée uniquement pour éviter de te réinscrire par erreur et documenter ton choix.</p>
 
-          <section class="privacy-section">
-            <h2>Conservation</h2>
-            <p>
-              Les données liées à ton inscription sont conservées tant que tu es abonnée au Coin. Les preuves de consentement et de désinscription peuvent être conservées pendant la durée nécessaire au respect des obligations légales et à la défense des droits de Sheedoz.
-            </p>
-          </section>
+      <h2>Conservation</h2>
+      <p>Les données liées à ton inscription sont conservées tant que tu es abonnée au Coin. La preuve de ton consentement et de ta désinscription est ensuite conservée pendant 3 ans, puis supprimée.</p>
 
-          <section class="privacy-section">
-            <h2>Destinataires</h2>
-            <p>
-              Les données sont accessibles uniquement aux personnes et services nécessaires à la gestion technique et éditoriale du Coin. Elles ne sont pas vendues. Aucun pixel de suivi marketing n’est ajouté dans le cadre de cette inscription.
-            </p>
-          </section>
+      <h2>Destinataires</h2>
+      <p>Les inscriptions sont enregistrées chez Supabase, dans l’Union européenne (Paris). La page est hébergée par GitHub Pages (GitHub, Inc., États-Unis), qui enregistre des journaux techniques comme l’adresse IP. Ce transfert est encadré par des clauses contractuelles types, dont tu peux demander une copie.</p>
+      <p>Les e-mails sont envoyés avec Amazon Web Services (Amazon SES). Tout transfert hors de l’Union européenne est encadré par des clauses contractuelles types.</p>
+      <p>Tes données ne sont pas vendues. Aucun pixel de suivi marketing n’est ajouté dans le cadre de cette inscription.</p>
 
-          <section class="privacy-section">
-            <h2>Tes droits</h2>
-            <p>
-              Tu peux demander l’accès, la rectification ou la suppression de tes données, ainsi que le retrait de ton consentement, en écrivant à <a href="mailto:contact@sheedoz.app">contact@sheedoz.app</a>.
-            </p>
-          </section>
+      <h2>Tes droits</h2>
+      <p>Tu peux demander l’accès à tes données, leur rectification, leur suppression, la limitation de leur traitement ou leur portabilité, et retirer ton consentement, en écrivant à <a href="mailto:contact@sheedoz.app">contact@sheedoz.app</a>. Nous te répondons dans un délai d’un mois.</p>
+      <p>Tu peux aussi introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
 
-          <section class="privacy-section">
-            <h2>Mise à jour</h2>
-            <p>
-              Dernière mise à jour : 28 septembre 2026.
-            </p>
-          </section>
-        </article>
+      <h2>Mise à jour</h2>
+      <p>Dernière mise à jour : 26 décembre 2026.</p>
+      <!-- texte:fin -->
       </div>
     </div>
   </main>
